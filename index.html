@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國際事務處 Office of International Affairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --teal-900: #0d3b38;
+  --teal-700: #0f5c56;
+  --teal-600: #147a72;
+  --teal-500: #1a9e94;
+  --teal-400: #2bbfb4;
+  --teal-100: #d6f5f3;
+  --teal-50:  #edfaf9;
+  --navy:     #102040;
+  --gold:     #d4922a;
+  --gold-lt:  #f5c870;
+  --gold-pale:#fef8ec;
+  --white:    #ffffff;
+  --gray-50:  #f7f8fa;
+  --gray-100: #eef0f3;
+  --gray-200: #dde0e6;
+  --gray-400: #9aa0ac;
+  --gray-600: #5a6272;
+  --gray-800: #2c3340;
+  --red:      #c0392b;
+  --focus:    #1a9e94;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.09);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.11);
+  --radius:   8px;
+  --radius-lg:14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+  background: var(--white);
+  color: var(--gray-800);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ===== ACCESSIBILITY ===== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; top: -100%; left: 1rem;
+  background: var(--teal-600); color: #fff;
+  padding: 0.6rem 1.2rem; border-radius: 0 0 var(--radius) var(--radius);
+  font-size: 14px; font-weight: 500; text-decoration: none; z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+*:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media (prefers-contrast: high) {
+  :root { --teal-600: #006058; --gray-400: #4a4a4a; }
+}
+
+/* ===== PROTOTYPE NOTICE ===== */
+.proto-bar {
+  background: #fffbeb;
+  border-bottom: 2px solid #f59e0b;
+  padding: 0.5rem 2rem;
+  text-align: center;
+  font-size: 12.5px;
+  color: #78350f;
+}
+.proto-bar strong { color: #92400e; }
+
+/* ===== TOP UTILITY BAR ===== */
+.util-bar {
+  background: var(--teal-900);
+  padding: 0.35rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+}
+.util-bar-left { display: flex; gap: 1.25rem; align-items: center; }
+.util-bar a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.util-bar a:hover { color: var(--gold-lt); }
+.util-bar-right { display: flex; gap: 0.4rem; align-items: center; }
+.lang-btn {
+  background: none; border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.8); padding: 0.15rem 0.65rem;
+  border-radius: 2rem; font-size: 11.5px; cursor: pointer;
+  font-family: inherit; font-weight: 500; letter-spacing: 0.04em;
+  transition: all 0.18s;
+}
+.lang-btn:hover, .lang-btn.active {
+  background: var(--teal-500); border-color: var(--teal-500); color: #fff;
+}
+.font-size-btns { display: flex; gap: 0.25rem; margin-left: 0.75rem; }
+.font-size-btns button {
+  background: none; border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.7); width: 22px; height: 22px;
+  border-radius: 4px; cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.15s;
+}
+.font-size-btns button:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ===== HEADER ===== */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1240px; margin: 0 auto;
+  padding: 0 2rem;
+  display: flex; align-items: center;
+  height: 72px; gap: 2rem;
+}
+.logo {
+  display: flex; align-items: center; gap: 0.9rem;
+  text-decoration: none; flex-shrink: 0;
+}
+.logo-mark {
+  width: 46px; height: 46px; flex-shrink: 0;
+  background: var(--teal-700); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { display: block; }
+.logo-text .school-name {
+  font-size: 11px; color: var(--gray-400); letter-spacing: 0.08em;
+  text-transform: uppercase; line-height: 1; margin-bottom: 2px;
+  display: block;
+}
+.logo-text .office-name {
+  font-size: 15px; font-weight: 600; color: var(--teal-700);
+  letter-spacing: 0.01em; line-height: 1.1; display: block;
+}
+.logo-text .office-en {
+  font-size: 11px; color: var(--gray-400); display: block; line-height: 1;
+}
+
+/* NAV */
+.main-nav {
+  display: flex; list-style: none; height: 100%;
+  align-items: stretch; gap: 0; margin-left: auto;
+}
+.main-nav > li {
+  display: flex; align-items: stretch; position: relative;
+}
+.main-nav > li > a {
+  display: flex; align-items: center; padding: 0 0.95rem;
+  color: var(--gray-800); text-decoration: none; font-size: 14px;
+  font-weight: 500; white-space: nowrap; gap: 0.3rem;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.main-nav > li > a:hover {
+  color: var(--teal-600); border-bottom-color: var(--teal-400);
+}
+.main-nav > li > a.active {
+  color: var(--teal-600); border-bottom-color: var(--teal-600);
+}
+.chevron { width: 12px; height: 12px; opacity: 0.5; }
+.nav-search-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--gray-600); padding: 0 0.6rem;
+  display: flex; align-items: center;
+  margin-left: 0.25rem;
+  transition: color 0.15s;
+}
+.nav-search-btn:hover { color: var(--teal-600); }
+.nav-search-btn svg { display: block; }
+
+/* ===== LANG STATE ===== */
+[data-lang="en"] .zh { display: none !important; }
+[data-lang="zh"] .en { display: none !important; }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(160deg, var(--teal-700) 0%, var(--teal-500) 55%, #28c4b8 100%);
+  position: relative; overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-glow {
+  position: absolute; top: -80px; right: -80px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1240px; margin: 0 auto; padding: 4.5rem 2rem 3.5rem;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 400px; gap: 4rem;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--teal-100); margin-bottom: 0.9rem;
+  display: flex; align-items: center; gap: 0.6rem; font-weight: 400;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 28px; height: 1.5px; background: var(--gold-lt);
+}
+.hero h1 {
+  font-family: 'Playfair Display', 'Noto Sans TC', serif;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  color: var(--white); line-height: 1.2;
+  font-weight: 600; margin-bottom: 1.25rem;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold-lt); font-weight: 500;
+}
+.hero-lead {
+  color: rgba(255,255,255,0.82); font-size: 16px;
+  line-height: 1.8; margin-bottom: 2.25rem; max-width: 480px;
+}
+.hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.6rem; font-family: inherit; font-size: 14px;
+  font-weight: 500; text-decoration: none; cursor: pointer;
+  border-radius: var(--radius); transition: all 0.2s; border: none;
+  letter-spacing: 0.02em;
+}
+.btn-white {
+  background: var(--white); color: var(--teal-700);
+  box-shadow: var(--shadow-md);
+}
+.btn-white:hover { background: var(--teal-50); transform: translateY(-1px); }
+.btn-ghost {
+  background: rgba(255,255,255,0.12); color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+/* Audience cards */
+.audience-panel {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+.audience-panel h2 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.55); margin-bottom: 0.9rem;
+  font-weight: 500;
+}
+.audience-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
+}
+.aud-card {
+  background: rgba(255,255,255,0.9); border-radius: var(--radius);
+  padding: 1rem 0.85rem; text-decoration: none; display: block;
+  transition: all 0.22s; position: relative; overflow: hidden;
+}
+.aud-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 3px; background: var(--teal-500);
+  transition: width 0.28s;
+}
+.aud-card:hover { background: var(--white); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.aud-card:hover::after { width: 100%; }
+.aud-icon { font-size: 20px; margin-bottom: 0.4rem; display: block; }
+.aud-title { font-size: 13.5px; font-weight: 600; color: var(--teal-700); line-height: 1.3; margin-bottom: 2px; }
+.aud-sub { font-size: 11.5px; color: var(--gray-600); }
+
+/* ===== STATS ===== */
+.stats-row {
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.stats-inner {
+  max-width: 1240px; margin: 0 auto; padding: 0 2rem;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat-cell {
+  padding: 1.5rem 2rem; text-align: center;
+  border-right: 1px solid var(--gray-200);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem; color: var(--teal-600); line-height: 1;
+  font-weight: 600; display: block; margin-bottom: 0.25rem;
+}
+.stat-lbl { font-size: 12px; color: var(--gray-600); letter-spacing: 0.04em; }
+
+/* ===== SECTION SHELL ===== */
+.section { max-width: 1240px; margin: 0 auto; padding: 3.5rem 2rem; }
+.section-top {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 2rem; padding-bottom: 1rem;
+  border-bottom: 1.5px solid var(--gray-200);
+}
+.section-kicker {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--teal-500); font-weight: 600; margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-kicker::before {
+  content: ''; display: block; width: 18px; height: 2px; background: var(--teal-400);
+}
+.section-title { font-size: 1.65rem; font-weight: 600; color: var(--gray-800); line-height: 1.25; }
+.link-all {
+  color: var(--teal-600); font-size: 13px; font-weight: 500;
+  text-decoration: none; display: flex; align-items: center; gap: 0.35rem;
+  border-bottom: 1px solid var(--teal-600); padding-bottom: 1px;
+  transition: gap 0.2s; white-space: nowrap;
+}
+.link-all:hover { gap: 0.55rem; }
+
+/* ===== PATHWAY CARDS ===== */
+.pathway-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+}
+.path-card {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg); padding: 1.75rem 1.5rem;
+  text-decoration: none; display: block; transition: all 0.22s;
+  position: relative; overflow: hidden;
+}
+.path-card:hover {
+  border-color: var(--teal-400);
+  box-shadow: 0 6px 24px rgba(26,158,148,0.12);
+  transform: translateY(-3px);
+}
+.path-card-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--teal-400); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.28s;
+}
+.path-card:hover .path-card-accent { transform: scaleX(1); }
+.path-num {
+  font-size: 11px; color: var(--gray-400); font-weight: 600;
+  letter-spacing: 0.1em; margin-bottom: 0.75rem;
+}
+.path-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--teal-50); display: flex; align-items: center;
+  justify-content: center; margin-bottom: 1rem;
+  transition: background 0.22s;
+}
+.path-card:hover .path-icon { background: var(--teal-100); }
+.path-icon svg { color: var(--teal-600); display: block; }
+.path-title { font-size: 1rem; font-weight: 600; color: var(--gray-800); margin-bottom: 0.5rem; line-height: 1.35; }
+.path-desc { font-size: 13.5px; color: var(--gray-600); line-height: 1.7; margin-bottom: 1.1rem; }
+.path-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag {
+  font-size: 11px; background: var(--gray-100); color: var(--gray-600);
+  padding: 0.15rem 0.55rem; border-radius: 2rem; letter-spacing: 0.02em;
+  transition: all 0.18s;
+}
+.path-card:hover .tag { background: var(--teal-50); color: var(--teal-700); }
+.path-arrow {
+  color: var(--teal-500); font-size: 18px; margin-top: 1rem;
+  display: block; opacity: 0; transition: opacity 0.2s;
+}
+.path-card:hover .path-arrow { opacity: 1; }
+
+/* ===== NEWS + SIDEBAR ===== */
+.news-layout { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; }
+
+.news-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--gray-200); margin-bottom: 1.5rem; }
+.news-tab {
+  padding: 0.55rem 1.1rem; font-size: 13.5px; font-weight: 500;
+  color: var(--gray-600); cursor: pointer; background: none; border: none;
+  font-family: inherit; border-bottom: 2.5px solid transparent;
+  margin-bottom: -2px; transition: all 0.18s;
+}
+.news-tab.active { color: var(--teal-600); border-bottom-color: var(--teal-600); }
+.news-tab:hover:not(.active) { color: var(--gray-800); }
+
+.news-list { display: flex; flex-direction: column; }
+.news-item {
+  display: grid; grid-template-columns: 56px 1fr;
+  gap: 1rem; padding: 1rem 0;
+  border-bottom: 1px solid var(--gray-100);
+  text-decoration: none; color: inherit; transition: background 0.15s;
+  border-radius: var(--radius);
+}
+.news-item:hover { background: var(--teal-50); padding-left: 0.75rem; padding-right: 0.75rem; }
+.news-date-box {
+  background: var(--teal-700); color: var(--white);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 0.4rem; border-radius: var(--radius);
+  align-self: flex-start;
+}
+.news-date-box .day {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; line-height: 1; color: var(--gold-lt); font-weight: 600;
+}
+.news-date-box .mon { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.news-cat {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--teal-500); font-weight: 600; margin-bottom: 0.2rem;
+}
+.news-title { font-size: 14.5px; font-weight: 500; color: var(--gray-800); line-height: 1.45; margin-bottom: 0.2rem; }
+.news-item:hover .news-title { color: var(--teal-700); }
+.news-meta { font-size: 12px; color: var(--gray-400); }
+
+/* sidebar */
+.sidebar-panel {
+  background: var(--teal-900); border-radius: var(--radius-lg);
+  padding: 1.5rem; margin-bottom: 1.25rem;
+}
+.sidebar-panel h3 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.5); margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-weight: 500;
+}
+.quick-link-list { list-style: none; }
+.quick-link-list li { border-bottom: 1px solid rgba(255,255,255,0.06); }
+.quick-link-list a {
+  display: flex; align-items: center; gap: 0.55rem;
+  padding: 0.6rem 0; color: rgba(255,255,255,0.78);
+  text-decoration: none; font-size: 13.5px; transition: color 0.15s;
+}
+.quick-link-list a:hover { color: var(--gold-lt); }
+.ql-icon { opacity: 0.45; flex-shrink: 0; transition: opacity 0.15s; }
+.quick-link-list a:hover .ql-icon { opacity: 1; }
+
+.deadline-panel {
+  background: var(--gold-pale); border: 1.5px solid #f0d5a0;
+  border-radius: var(--radius-lg); padding: 1.5rem;
+}
+.deadline-panel h3 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+}
+.deadline-item {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  padding: 0.55rem 0; border-bottom: 1px solid rgba(212,146,42,0.15);
+}
+.deadline-item:last-child { border-bottom: none; }
+.deadline-date {
+  background: var(--gold); color: var(--white);
+  font-size: 11px; font-weight: 700; padding: 0.2rem 0.5rem;
+  border-radius: 4px; flex-shrink: 0; letter-spacing: 0.04em;
+}
+.deadline-text { font-size: 13px; color: #6b4200; line-height: 1.4; }
+
+/* ===== PARTNERS ===== */
+.partners-bg {
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 3.5rem 0;
+}
+.partner-row {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 1px; background: var(--gray-200);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius); overflow: hidden;
+  margin-top: 2rem;
+}
+.partner-cell {
+  background: var(--white); padding: 1.5rem 1rem;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0.4rem; text-decoration: none; transition: background 0.18s;
+}
+.partner-cell:hover { background: var(--teal-50); }
+.partner-abbr {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--teal-700); font-weight: 600;
+}
+.partner-name-sm { font-size: 10.5px; color: var(--gray-600); text-align: center; line-height: 1.4; }
+.partner-flag { font-size: 15px; }
+.partner-more {
+  background: var(--teal-50);
+}
+.partner-more .partner-abbr { font-size: 1rem; color: var(--teal-600); }
+
+/* ===== CONTACT BAR ===== */
+.contact-bar {
+  background: var(--teal-700);
+  padding: 1.25rem 2rem;
+}
+.contact-bar-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; gap: 3rem; flex-wrap: wrap; align-items: center;
+}
+.contact-info-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 13.5px; color: rgba(255,255,255,0.85);
+}
+.contact-info-item strong { color: var(--white); }
+.contact-info-item a { color: rgba(255,255,255,0.85); }
+.contact-info-item svg { opacity: 0.65; flex-shrink: 0; }
+
+/* ===== SITEMAP SECTION ===== */
+.sitemap-bg { background: var(--white); padding: 3rem 0; }
+.sitemap-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 3rem;
+}
+.sitemap-col h3 {
+  font-size: 13px; font-weight: 700; color: var(--teal-700);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 0.9rem; padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--teal-100);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.sitemap-col ul { list-style: none; }
+.sitemap-col ul li { margin-bottom: 0.3rem; }
+.sitemap-col ul a {
+  font-size: 13.5px; color: var(--gray-600); text-decoration: none;
+  transition: color 0.15s; display: flex; align-items: center; gap: 0.4rem;
+}
+.sitemap-col ul a:hover { color: var(--teal-600); }
+.sitemap-col ul a::before {
+  content: '›'; color: var(--teal-400); font-size: 14px; flex-shrink: 0;
+}
+.badge-new {
+  background: var(--red); color: #fff; font-size: 9px;
+  font-weight: 700; padding: 1px 5px; border-radius: 3px;
+  letter-spacing: 0.04em; vertical-align: middle;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--teal-900);
+  padding: 3rem 2rem 1.5rem;
+}
+.footer-grid {
+  max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2.5rem; margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand .office-name { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.75; max-width: 260px; margin-bottom: 1rem; }
+.a11y-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.75); padding: 0.3rem 0.75rem;
+  font-size: 11.5px; border-radius: 2rem; text-decoration: none;
+  margin-right: 0.4rem; transition: background 0.15s;
+}
+.a11y-badge:hover { background: rgba(255,255,255,0.13); }
+.footer-col h4 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.45); margin-bottom: 0.9rem; font-weight: 500;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.45rem; }
+.footer-col ul a {
+  color: rgba(255,255,255,0.65); text-decoration: none; font-size: 13px;
+  transition: color 0.15s;
+}
+.footer-col ul a:hover { color: var(--gold-lt); }
+.footer-bottom {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11.5px; color: rgba(255,255,255,0.35); flex-wrap: wrap; gap: 0.5rem;
+}
+.footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+.footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+
+/* ===== SITEMAP TOGGLE ===== */
+.sitemap-toggle-btn {
+  background: none; border: 1.5px solid var(--gray-200);
+  color: var(--gray-600); padding: 0.45rem 1rem;
+  border-radius: var(--radius); font-family: inherit; font-size: 13px;
+  cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+  transition: all 0.18s;
+}
+.sitemap-toggle-btn:hover { border-color: var(--teal-400); color: var(--teal-600); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .audience-panel { display: none; }
+  .pathway-grid { grid-template-columns: 1fr 1fr; }
+  .news-layout { grid-template-columns: 1fr; }
+  .sitemap-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .partner-row { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 680px) {
+  .pathway-grid { grid-template-columns: 1fr; }
+  .sitemap-grid { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+}
+</style>
+</head>
+
+<body data-lang="zh">
+<a href="#main" class="skip-link">跳至主要內容 Skip to main content</a>
+
+<!-- 原型說明 -->
+<div class="proto-bar">
+  ⚠️ <strong>設計原型 Design Prototype</strong> — 示意稿，供廠商溝通設計方向與資訊架構 · For vendor communication only
+</div>
+
+<!-- 上方功能列 -->
+<div class="util-bar" role="navigation" aria-label="輔助導覽">
+  <div class="util-bar-left">
+    <a href="#">🏠 <span class="zh">回學校首頁</span><span class="en">University Home</span></a>
+    <a href="#"><span class="zh">行政服務入口</span><span class="en">Faculty & Staff</span></a>
+    <a href="#"><span class="zh">網站導覽</span><span class="en">Sitemap</span></a>
+    <a href="#"><span class="zh">無障礙聲明</span><span class="en">Accessibility</span></a>
+    <a href="#"><span class="zh">隱私權</span><span class="en">Privacy</span></a>
+  </div>
+  <div class="util-bar-right">
+    <div role="group" aria-label="語言切換">
+      <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')" aria-pressed="true">中文</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">EN</button>
+    </div>
+    <div class="font-size-btns" role="group" aria-label="字體大小">
+      <button onclick="adjustFont(-1)" aria-label="縮小字體">A-</button>
+      <button onclick="adjustFont(0)" aria-label="重設字體">A</button>
+      <button onclick="adjustFont(1)" aria-label="放大字體">A+</button>
+    </div>
+  </div>
+</div>
+
+<!-- 主導覽 -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="國際事務處首頁">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <circle cx="13" cy="13" r="10" stroke="white" stroke-width="1.5"/>
+          <path d="M13 3 Q18 13 13 23 Q8 13 13 3Z" stroke="white" stroke-width="1.5" fill="none"/>
+          <line x1="3" y1="10" x2="23" y2="10" stroke="white" stroke-width="1.2"/>
+          <line x1="3" y1="16" x2="23" y2="16" stroke="white" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="school-name zh">○○大學</span>
+        <span class="school-name en">University Name</span>
+        <span class="office-name zh">國際事務處</span>
+        <span class="office-name en">Office of International Affairs</span>
+      </div>
+    </a>
+
+    <nav aria-label="主要導覽">
+      <ul class="main-nav" role="list">
+        <li><a href="#who-are-you" class="zh">我是誰？</a><a href="#who-are-you" class="en">Start Here</a></li>
+        <li><a href="#">
+          <span class="zh">出國交流</span><span class="en">Study Abroad</span>
+          <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        </a></li>
+        <li><a href="#">
+          <span class="zh">來台就讀</span><span class="en">Come to Taiwan</span>
+          <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        </a></li>
+        <li><a href="#">
+          <span class="zh">獎學金</span><span class="en">Scholarships</span>
+          <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        </a></li>
+        <li><a href="#">
+          <span class="zh">國際合作</span><span class="en">Partnerships</span>
+          <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        </a></li>
+        <li><a href="#news">
+          <span class="zh">消息與活動</span><span class="en">News & Events</span>
+        </a></li>
+        <li><a href="#">
+          <span class="zh">關於我們</span><span class="en">About</span>
+          <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        </a></li>
+      </ul>
+    </nav>
+
+    <button class="nav-search-btn" aria-label="搜尋 Search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===== 主內容 ===== -->
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h1">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow" aria-hidden="true">
+          <span class="zh">接軌世界 · 從這裡出發</span>
+          <span class="en">Your World Starts Here</span>
+        </p>
+        <h1 id="hero-h1">
+          <span class="zh">探索<em>無限可能</em><br>開啟你的國際旅程</span>
+          <span class="en">Explore the World<br>from <em>Our Campus</em></span>
+        </h1>
+        <p class="hero-lead zh">無論是出國交換、來台就讀、申請獎學金，或尋求學術合作，國際事務處在每一步陪伴你。</p>
+        <p class="hero-lead en">Exchange programs, degree studies, scholarships, and partnerships — we're with you at every step of your international journey.</p>
+        <div class="hero-actions">
+          <a href="#pathways" class="btn btn-white">
+            <span class="zh">找到你的路徑</span>
+            <span class="en">Find Your Path</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#news" class="btn btn-ghost">
+            <span class="zh">最新消息</span>
+            <span class="en">News & Events</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Audience selector -->
+      <div class="audience-panel" id="who-are-you" aria-labelledby="aud-heading">
+        <h2 id="aud-heading">
+          <span class="zh">你的身分 · 找到你的入口</span>
+          <span class="en">Select Your Role to Get Started</span>
+        </h2>
+        <div class="audience-grid">
+          <a href="#" class="aud-card" aria-describedby="aud1-desc">
+            <span class="aud-icon" aria-hidden="true">🎒</span>
+            <p class="aud-title zh">本校學生</p>
+            <p class="aud-title en">Current Students</p>
+            <p class="aud-sub zh" id="aud1-desc">出國交換 · 海外實習</p>
+            <p class="aud-sub en" id="aud1-desc">Study abroad & internships</p>
+          </a>
+          <a href="#" class="aud-card">
+            <span class="aud-icon" aria-hidden="true">🌏</span>
+            <p class="aud-title zh">外籍學生</p>
+            <p class="aud-title en">International Students</p>
+            <p class="aud-sub zh">來台就讀 · 交換</p>
+            <p class="aud-sub en">Degree & exchange programs</p>
+          </a>
+          <a href="#" class="aud-card">
+            <span class="aud-icon" aria-hidden="true">🏛️</span>
+            <p class="aud-title zh">合作機構</p>
+            <p class="aud-title en">Partner Institutions</p>
+            <p class="aud-sub zh">姊妹校 · MOU洽談</p>
+            <p class="aud-sub en">Partnerships & MOU</p>
+          </a>
+          <a href="#" class="aud-card">
+            <span class="aud-icon" aria-hidden="true">👩‍🏫</span>
+            <p class="aud-title zh">本校教職員</p>
+            <p class="aud-title en">Faculty & Staff</p>
+            <p class="aud-sub zh">國際化業務辦理</p>
+            <p class="aud-sub en">Administrative services</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row" aria-label="數字概況">
+    <div class="stats-inner">
+      <div class="stat-cell">
+        <span class="stat-num">320<sup style="font-size:1rem">+</sup></span>
+        <span class="stat-lbl zh">全球姊妹校</span>
+        <span class="stat-lbl en">Partner Universities</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">45</span>
+        <span class="stat-lbl zh">合作國家 / 地區</span>
+        <span class="stat-lbl en">Countries & Regions</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">1,200<sup style="font-size:1rem">+</sup></span>
+        <span class="stat-lbl zh">在籍外籍學生</span>
+        <span class="stat-lbl en">International Students</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">680<sup style="font-size:1rem">+</sup></span>
+        <span class="stat-lbl zh">年度出國交換人次</span>
+        <span class="stat-lbl en">Outbound Students / yr</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICE PATHWAYS ===== -->
+  <section class="section" id="pathways" aria-labelledby="path-heading">
+    <div class="section-top">
+      <div>
+        <p class="section-kicker zh">服務路徑</p>
+        <p class="section-kicker en">Service Pathways</p>
+        <h2 class="section-title zh" id="path-heading">你想做什麼？</h2>
+        <h2 class="section-title en" id="path-heading">What Are You Looking For?</h2>
+      </div>
+      <a href="#sitemap" class="link-all">
+        <span class="zh">所有服務與表單</span>
+        <span class="en">All services & forms</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="pathway-grid" role="list">
+
+      <!-- 1. 出國交換 -->
+      <a href="#" class="path-card" role="listitem">
+        <div class="path-card-accent" aria-hidden="true"></div>
+        <p class="path-num">01</p>
+        <div class="path-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <h3 class="path-title zh">出國交換 / 海外實習</h3>
+        <h3 class="path-title en">Study Abroad & Internships</h3>
+        <p class="path-desc zh">查詢合作學校名單、了解申請流程、取得獎助資訊與行前準備指南。</p>
+        <p class="path-desc en">Browse partner schools, apply for exchange, and access pre-departure resources.</p>
+        <div class="path-tags">
+          <span class="tag zh">學校列表</span><span class="tag en">School List</span>
+          <span class="tag zh">申請流程</span><span class="tag en">How to Apply</span>
+          <span class="tag zh">相關補助</span><span class="tag en">Financial Aid</span>
+          <span class="tag zh">行前說明</span><span class="tag en">Pre-Departure</span>
+          <span class="tag zh">經驗分享</span><span class="tag en">Student Stories</span>
+        </div>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- 2. 來台就讀 -->
+      <a href="#" class="path-card" role="listitem">
+        <div class="path-card-accent" aria-hidden="true"></div>
+        <p class="path-num">02</p>
+        <div class="path-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <h3 class="path-title zh">來台就讀（外籍生）</h3>
+        <h3 class="path-title en">International Students</h3>
+        <p class="path-desc zh">外籍學位生與交換生的招生、入學報到、簽證居留、宿舍及在台生活完整指引。</p>
+        <p class="path-desc en">Admission, arrival checklist, visa, housing, and student life for incoming international students.</p>
+        <div class="path-tags">
+          <span class="tag zh">外籍生招生</span><span class="tag en">How to Apply</span>
+          <span class="tag zh">僑生招生</span><span class="tag en">Overseas Chinese</span>
+          <span class="tag zh">報到 / 定向</span><span class="tag en">Arrival Guide</span>
+          <span class="tag zh">簽證 / 居留</span><span class="tag en">Visa & ARC</span>
+          <span class="tag zh">獎學金</span><span class="tag en">Scholarships</span>
+          <span class="tag zh">保險 / 住宿</span><span class="tag en">Insurance & Housing</span>
+        </div>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- 3. 獎學金 -->
+      <a href="#" class="path-card" role="listitem">
+        <div class="path-card-accent" aria-hidden="true"></div>
+        <p class="path-num">03</p>
+        <div class="path-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <h3 class="path-title zh">獎學金專區</h3>
+        <h3 class="path-title en">Scholarships</h3>
+        <p class="path-desc zh">整合政府機構、本校及合作校提供的各類獎學金，依身分快速篩選。</p>
+        <p class="path-desc en">Government, university, and partner scholarships — filter by student type.</p>
+        <div class="path-tags">
+          <span class="tag zh">外籍生獎學金</span><span class="tag en">For Int'l Students</span>
+          <span class="tag zh">出國補助</span><span class="tag en">Study Abroad Aid</span>
+          <span class="tag zh">留學獎學金</span><span class="tag en">Study Overseas</span>
+          <span class="tag zh">獎學金績繳</span><span class="tag en">Grade Report (EN)</span>
+        </div>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- 4. 國際合作 -->
+      <a href="#" class="path-card" role="listitem">
+        <div class="path-card-accent" aria-hidden="true"></div>
+        <p class="path-num">04</p>
+        <div class="path-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h3 class="path-title zh">國際合作 / 簽約</h3>
+        <h3 class="path-title en">Institutional Partnerships</h3>
+        <p class="path-desc zh">查詢現有姊妹校、啟動MOU簽署、安排外賓來訪或學術交流活動。</p>
+        <p class="path-desc en">Browse partner list, initiate MOU, host delegations, and support academic collaboration.</p>
+        <div class="path-tags">
+          <span class="tag zh">合作校一覽</span><span class="tag en">Partner List</span>
+          <span class="tag zh">MOU簽署申請</span><span class="tag en">New MOU</span>
+          <span class="tag zh">外賓來訪</span><span class="tag en">Host Visitors</span>
+          <span class="tag zh">雙聯學位</span><span class="tag en">Dual Degree</span>
+          <span class="tag zh">聯合研究</span><span class="tag en">Joint Research</span>
+        </div>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- 5. 兩岸交流 -->
+      <a href="#" class="path-card" role="listitem">
+        <div class="path-card-accent" aria-hidden="true"></div>
+        <p class="path-num">05</p>
+        <div class="path-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 class="path-title zh">兩岸交流</h3>
+        <h3 class="path-title en">Cross-Strait Exchange</h3>
+        <p class="path-desc zh">大陸研修生申請、陸生招生、兩岸合作協議，以及相關法規與費用說明。</p>
+        <p class="path-desc en">Mainland student admission, visiting student programs, and cross-strait agreements.</p>
+        <div class="path-tags">
+          <span class="tag zh">陸生招生</span><span class="tag en">Admission</span>
+          <span class="tag zh">大陸研修生申請</span><span class="tag en">Visiting Students</span>
+          <span class="tag zh">接待人士來台</span><span class="tag en">Receiving Delegates</span>
+          <span class="tag zh">合作協議</span><span class="tag en">Agreements</span>
+        </div>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- 6. 表單 / 資源 -->
+      <a href="#" class="path-card" role="listitem">
+        <div class="path-card-accent" aria-hidden="true"></div>
+        <p class="path-num">06</p>
+        <div class="path-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h3 class="path-title zh">表單 / 常用資源</h3>
+        <h3 class="path-title en">Forms & Resources</h3>
+        <p class="path-desc zh">行政表單下載、學生手冊、機場交通、學校附近資訊與常見問題。</p>
+        <p class="path-desc en">Admin forms, student handbooks, transportation, local area info, and FAQs.</p>
+        <div class="path-tags">
+          <span class="tag zh">表單下載</span><span class="tag en">Download Forms</span>
+          <span class="tag zh">國際學生手冊</span><span class="tag en">Int'l Student Guide</span>
+          <span class="tag zh">機場至學校交通</span><span class="tag en">Airport Transfer</span>
+          <span class="tag zh">校附近館資訊</span><span class="tag en">Local Info</span>
+          <span class="tag zh">費用連結</span><span class="tag en">Fee Info</span>
+        </div>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===== NEWS + SIDEBAR ===== -->
+  <div style="background:var(--gray-50);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:3.5rem 0" id="news">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div class="section-top">
+        <div>
+          <p class="section-kicker zh">消息與活動</p>
+          <p class="section-kicker en">News & Events</p>
+          <h2 class="section-title zh">最新公告</h2>
+          <h2 class="section-title en">Latest Announcements</h2>
+        </div>
+        <a href="#" class="link-all">
+          <span class="zh">所有公告</span>
+          <span class="en">All news</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="news-layout">
+        <div>
+          <div class="news-tabs" role="tablist">
+            <button class="news-tab active" role="tab" aria-selected="true" onclick="switchTab(this)">
+              <span class="zh">全部</span><span class="en">All</span>
+            </button>
+            <button class="news-tab" role="tab" aria-selected="false" onclick="switchTab(this)">
+              <span class="zh">出國交流</span><span class="en">Study Abroad</span>
+            </button>
+            <button class="news-tab" role="tab" aria-selected="false" onclick="switchTab(this)">
+              <span class="zh">外籍生</span><span class="en">Int'l Students</span>
+            </button>
+            <button class="news-tab" role="tab" aria-selected="false" onclick="switchTab(this)">
+              <span class="zh">獎學金</span><span class="en">Scholarships</span>
+            </button>
+            <button class="news-tab" role="tab" aria-selected="false" onclick="switchTab(this)">
+              <span class="zh">活動</span><span class="en">Events</span>
+            </button>
+          </div>
+          <nav class="news-list" aria-label="最新公告">
+            <a href="#" class="news-item">
+              <div class="news-date-box"><span class="day">15</span><span class="mon">Jun</span></div>
+              <div>
+                <p class="news-cat zh">出國交流</p><p class="news-cat en">Study Abroad</p>
+                <p class="news-title zh">113學年度第二學期赴日韓交換生申請開始受理</p>
+                <p class="news-title en">Fall 2025 Exchange Applications to Japan & Korea Now Open</p>
+                <p class="news-meta zh">截止：2025/07/31 ｜ 對象：本校在籍生</p>
+                <p class="news-meta en">Deadline: July 31, 2025 · For: Current Students</p>
+              </div>
+            </a>
+            <a href="#" class="news-item">
+              <div class="news-date-box"><span class="day">10</span><span class="mon">Jun</span></div>
+              <div>
+                <p class="news-cat zh">獎學金</p><p class="news-cat en">Scholarship</p>
+                <p class="news-title zh">教育部新南向國際學位生獎學金公告（113年度）</p>
+                <p class="news-title en">MOE New Southbound Scholarship 2025 – Application Open</p>
+                <p class="news-meta zh">對象：外籍學位生</p>
+                <p class="news-meta en">For: International Degree Students</p>
+              </div>
+            </a>
+            <a href="#" class="news-item">
+              <div class="news-date-box"><span class="day">05</span><span class="mon">Jun</span></div>
+              <div>
+                <p class="news-cat zh">活動</p><p class="news-cat en">Event</p>
+                <p class="news-title zh">2025 國際文化週活動開放報名，歡迎各院系師生踴躍參與</p>
+                <p class="news-title en">2025 International Culture Week – Registration Open to All</p>
+                <p class="news-meta zh">活動地點：學生活動中心</p>
+                <p class="news-meta en">Venue: Student Activity Center</p>
+              </div>
+            </a>
+            <a href="#" class="news-item">
+              <div class="news-date-box"><span class="day">28</span><span class="mon">May</span></div>
+              <div>
+                <p class="news-cat zh">國際合作</p><p class="news-cat en">Partnership</p>
+                <p class="news-title zh">本校與德國慕尼黑大學簽署學術交流備忘錄（MOU）</p>
+                <p class="news-title en">MOU Signed with Ludwig Maximilian University of Munich</p>
+                <p class="news-meta zh">新增歐洲學術夥伴</p>
+                <p class="news-meta en">New European Academic Partner</p>
+              </div>
+            </a>
+            <a href="#" class="news-item">
+              <div class="news-date-box"><span class="day">20</span><span class="mon">May</span></div>
+              <div>
+                <p class="news-cat zh">重要通知</p><p class="news-cat en">Notice</p>
+                <p class="news-title zh">通識博雅課程選課通知及工作許可證申請辦法更新</p>
+                <p class="news-title en">General Education Course Selection & Work Permit Update</p>
+                <p class="news-meta zh">對象：外籍在籍生</p>
+                <p class="news-meta en">For: International Students Currently Enrolled</p>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Sidebar -->
+        <aside aria-label="快速服務與截止日期">
+          <div class="sidebar-panel">
+            <h3>
+              <span class="zh">快速服務入口</span>
+              <span class="en">Quick Access</span>
+            </h3>
+            <ul class="quick-link-list">
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+                <span class="zh">交換生申請系統</span><span class="en">Exchange Application</span>
+              </a></li>
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span class="zh">外籍生報到流程</span><span class="en">Arrival Checklist</span>
+              </a></li>
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span class="zh">表單下載區</span><span class="en">Forms & Downloads</span>
+              </a></li>
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span class="zh">重要日期行事曆</span><span class="en">Key Dates Calendar</span>
+              </a></li>
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span class="zh">新生資訊指南</span><span class="en">New Student Guide</span>
+              </a></li>
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="zh">聯絡承辦人員</span><span class="en">Contact Our Team</span>
+              </a></li>
+              <li><a href="#">
+                <svg class="ql-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="zh">緊急聯絡資訊</span><span class="en">Emergency Contact</span>
+              </a></li>
+            </ul>
+          </div>
+
+          <div class="deadline-panel">
+            <h3>
+              <span class="zh">⏰ 近期重要截止日</span>
+              <span class="en">⏰ Upcoming Deadlines</span>
+            </h3>
+            <div class="deadline-item">
+              <span class="deadline-date">07/31</span>
+              <span class="deadline-text zh">日韓交換申請截止</span>
+              <span class="deadline-text en">Japan/Korea Exchange</span>
+            </div>
+            <div class="deadline-item">
+              <span class="deadline-date">08/15</span>
+              <span class="deadline-text zh">秋季外籍生宿舍申請</span>
+              <span class="deadline-text en">Fall Housing Application</span>
+            </div>
+            <div class="deadline-item">
+              <span class="deadline-date">09/01</span>
+              <span class="deadline-text zh">秋季入學報到與定向</span>
+              <span class="deadline-text en">Fall Arrival & Orientation</span>
+            </div>
+            <div class="deadline-item">
+              <span class="deadline-date">09/30</span>
+              <span class="deadline-text zh">國科會補助申請/核銷</span>
+              <span class="deadline-text en">NSTC Grant Application</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PARTNER UNIVERSITIES ===== -->
+  <section class="partners-bg" aria-labelledby="partner-heading">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div class="section-top">
+        <div>
+          <p class="section-kicker zh">全球學術夥伴</p>
+          <p class="section-kicker en">Global Network</p>
+          <h2 class="section-title zh" id="partner-heading">部分合作夥伴大學</h2>
+          <h2 class="section-title en" id="partner-heading">Select Partner Universities</h2>
+        </div>
+        <a href="#" class="link-all">
+          <span class="zh">查看全部 320+ 所</span>
+          <span class="en">All 320+ partners</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="partner-row" role="list">
+        <a href="#" class="partner-cell" role="listitem"><span class="partner-abbr">NUS</span><span class="partner-name-sm">Natl. Univ. of Singapore</span><span class="partner-flag">🇸🇬</span></a>
+        <a href="#" class="partner-cell" role="listitem"><span class="partner-abbr">UCL</span><span class="partner-name-sm">University College London</span><span class="partner-flag">🇬🇧</span></a>
+        <a href="#" class="partner-cell" role="listitem"><span class="partner-abbr">Waseda</span><span class="partner-name-sm">Waseda University</span><span class="partner-flag">🇯🇵</span></a>
+        <a href="#" class="partner-cell" role="listitem"><span class="partner-abbr">Yonsei</span><span class="partner-name-sm">Yonsei University</span><span class="partner-flag">🇰🇷</span></a>
+        <a href="#" class="partner-cell" role="listitem"><span class="partner-abbr">LMU</span><span class="partner-name-sm">Ludwig Maximilian Univ.</span><span class="partner-flag">🇩🇪</span></a>
+        <a href="#" class="partner-cell" role="listitem"><span class="partner-abbr">UBC</span><span class="partner-name-sm">Univ. of British Columbia</span><span class="partner-flag">🇨🇦</span></a>
+        <a href="#" class="partner-cell partner-more" role="listitem">
+          <span class="partner-abbr">+314</span>
+          <span class="partner-name-sm" style="color:var(--teal-600);font-weight:500" class="zh">查看所有 →</span>
+          <span class="partner-flag" style="color:transparent">·</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT BAR ===== -->
+  <div class="contact-bar" role="contentinfo" aria-label="聯絡資訊">
+    <div class="contact-bar-inner">
+      <div class="contact-info-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span><strong>Email</strong> oia@university.edu.tw</span>
+      </div>
+      <div class="contact-info-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37a2 2 0 0 1 1.99-2.18h3"/></svg>
+        <span><strong><span class="zh">電話</span><span class="en">Phone</span></strong> (02) XXXX-XXXX</span>
+      </div>
+      <div class="contact-info-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span><strong><span class="zh">服務時間</span><span class="en">Hours</span></strong> <span class="zh">週一至週五 09:00–17:00</span><span class="en">Mon–Fri 09:00–17:00</span></span>
+      </div>
+      <div class="contact-info-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span><strong><span class="zh">地點</span><span class="en">Location</span></strong> <span class="zh">行政大樓 X 樓</span><span class="en">Admin Building, Floor X</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SITEMAP (整合版) ===== -->
+  <section class="sitemap-bg" id="sitemap" aria-labelledby="sitemap-heading">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div class="section-top" style="margin-bottom:1.5rem">
+        <div>
+          <p class="section-kicker zh">完整網站地圖</p>
+          <p class="section-kicker en">Full Site Index</p>
+          <h2 class="section-title zh" id="sitemap-heading">所有服務與資訊</h2>
+          <h2 class="section-title en" id="sitemap-heading">All Services & Information</h2>
+        </div>
+        <button class="sitemap-toggle-btn" onclick="toggleSitemap(this)" aria-expanded="true">
+          <span class="zh">收合 ▲</span><span class="en">Collapse ▲</span>
+        </button>
+      </div>
+      <div id="sitemap-body">
+        <div class="sitemap-grid">
+
+          <!-- A: 出國交換學生 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="zh">出國交換 / 海外</span>
+              <span class="en">Study Abroad</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">學校列表</a><a href="#" class="en">School List</a></li>
+              <li><a href="#" class="zh">申請流程</a><a href="#" class="en">How to Apply</a></li>
+              <li><a href="#" class="zh">相關補助</a><a href="#" class="en">Financial Support</a></li>
+              <li><a href="#" class="zh">重要須知</a><a href="#" class="en">Important Notes</a></li>
+              <li><a href="#" class="zh">經驗分享</a><a href="#" class="en">Student Stories</a></li>
+              <li><a href="#" class="zh">行前準備手冊</a><a href="#" class="en">Pre-Departure Guide</a></li>
+              <li><a href="#" class="zh">保險說明</a><a href="#" class="en">Insurance Info</a></li>
+            </ul>
+          </div>
+
+          <!-- B: 來台外籍生 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
+              <span class="zh">來台就讀（外籍生）</span>
+              <span class="en">Incoming Students</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">外籍生招生</a><a href="#" class="en">Admissions</a></li>
+              <li><a href="#" class="zh">僑生（含港澳生）招生</a><a href="#" class="en">Overseas Chinese Students</a></li>
+              <li><a href="#" class="zh">新生報到資訊</a><a href="#" class="en">Arrival & Check-in</a></li>
+              <li><a href="#" class="zh">簽證 / 居留辦理</a><a href="#" class="en">Visa & ARC</a></li>
+              <li><a href="#" class="zh">學雜費資訊</a><a href="#" class="en">Tuition & Fees</a></li>
+              <li><a href="#" class="zh">保險</a><a href="#" class="en">Insurance</a></li>
+              <li><a href="#" class="zh">住宿申請</a><a href="#" class="en">Housing</a></li>
+              <li><a href="#" class="zh">境外生共學平台</a><a href="#" class="en">Int'l Student Platform</a></li>
+            </ul>
+          </div>
+
+          <!-- C: 獎學金 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span class="zh">獎學金</span>
+              <span class="en">Scholarships</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">外籍生獎學金</a><a href="#" class="en">For Int'l Students</a></li>
+              <li><a href="#" class="zh">僑生（含港澳生）獎學金</a><a href="#" class="en">Overseas Chinese Scholars.</a></li>
+              <li><a href="#" class="zh">留學獎學金</a><a href="#" class="en">Study Abroad Scholarships</a></li>
+              <li><a href="#" class="zh">獎學金績繳（英文）</a><a href="#" class="en">Grade Report (EN)</a></li>
+              <li><a href="#" class="zh">其他獎學金</a><a href="#" class="en">Other Scholarships</a></li>
+            </ul>
+          </div>
+
+          <!-- D: 國際合作 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span class="zh">國際合作</span>
+              <span class="en">Partnerships</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">國際合作校一覽</a><a href="#" class="en">Partner List</a></li>
+              <li><a href="#" class="zh">國際合作協議簽訂</a><a href="#" class="en">Initiate MOU</a></li>
+              <li><a href="#" class="zh">學術交流</a><a href="#" class="en">Academic Exchange</a></li>
+              <li><a href="#" class="zh">外賓來訪</a><a href="#" class="en">Host Delegation</a></li>
+              <li><a href="#" class="zh">雙聯學位</a><a href="#" class="en">Dual Degree</a></li>
+              <li><a href="#" class="zh">聯合研究</a><a href="#" class="en">Joint Research</a></li>
+              <li><a href="#" class="zh">國科會補助申請/核銷</a><a href="#" class="en">NSTC Grant</a></li>
+              <li><a href="#" class="zh">臺北聯合大學系統</a><a href="#" class="en">UAST System</a></li>
+              <li><a href="#" class="zh">臺傭聯盟</a><a href="#" class="en">Taiwan Alliance</a></li>
+            </ul>
+          </div>
+
+          <!-- E: 兩岸交流 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="zh">兩岸交流</span>
+              <span class="en">Cross-Strait</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">接待及專業人士來台</a><a href="#" class="en">Receiving Professionals</a></li>
+              <li><a href="#" class="zh">大陸研修生申請</a><a href="#" class="en">Visiting Student Program</a></li>
+              <li><a href="#" class="zh">陸生招生</a><a href="#" class="en">Mainland Admissions</a></li>
+              <li><a href="#" class="zh">大陸研修學校名單</a><a href="#" class="en">Visiting School List</a></li>
+              <li><a href="#" class="zh">研修心得</a><a href="#" class="en">Student Testimonials</a></li>
+              <li><a href="#" class="zh">就學送件須知</a><a href="#" class="en">Application Checklist</a></li>
+              <li><a href="#" class="zh">兩岸合作協議簽訂</a><a href="#" class="en">Cross-Strait Agreements</a></li>
+            </ul>
+          </div>
+
+          <!-- F: 法規與重要資訊 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span class="zh">法規 / 重要須知</span>
+              <span class="en">Policies & Notices</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">相關辦法與要點</a><a href="#" class="en">Regulations & Policies</a></li>
+              <li><a href="#" class="zh">休退學注意事項</a><a href="#" class="en">Leave of Absence / Withdrawal</a></li>
+              <li><a href="#" class="zh">國際學生辦理簽證及居留須知</a><a href="#" class="en">Visa & Residence Guide</a></li>
+              <li><a href="#" class="zh">如何繳交學雜費數學</a><a href="#" class="en">How to Pay Tuition</a></li>
+              <li><a href="#" class="zh">臺北大學畢業證書驗證流程</a><a href="#" class="en">Diploma Verification</a></li>
+              <li><a href="#" class="zh">通識博雅課程選課通知</a><a href="#" class="en">Gen-Ed Course Selection</a></li>
+              <li><a href="#" class="zh">工作許可證申請辦法</a><a href="#" class="en">Work Permit Application</a></li>
+            </ul>
+          </div>
+
+          <!-- G: 實用資訊 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="zh">實用資訊</span>
+              <span class="en">Useful Resources</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">新生資訊指南</a><a href="#" class="en">New Student Guide</a></li>
+              <li><a href="#" class="zh">學校附近館資訊</a><a href="#" class="en">Local Area Info</a></li>
+              <li><a href="#" class="zh">機場至臺北科大交通</a><a href="#" class="en">Airport Transfer</a></li>
+              <li><a href="#" class="zh">費用連結</a><a href="#" class="en">Fee Information</a></li>
+              <li><a href="#" class="zh">國際學生手冊</a><a href="#" class="en">Int'l Student Handbook</a></li>
+              <li>
+                <a href="#" class="zh">國際處實習樂業網 <span class="badge-new">NEW</span></a>
+                <a href="#" class="en">Int'l Internship Network <span class="badge-new">NEW</span></a>
+              </li>
+              <li><a href="#" class="zh">如何開通本校Gmail帳號</a><a href="#" class="en">Activate Campus Gmail</a></li>
+              <li><a href="#" class="zh">表單下載</a><a href="#" class="en">Forms Download</a></li>
+              <li><a href="#" class="zh">費用資訊</a><a href="#" class="en">Cost of Study</a></li>
+            </ul>
+          </div>
+
+          <!-- H: 關於我們 -->
+          <div class="sitemap-col">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="zh">關於我們</span>
+              <span class="en">About Us</span>
+            </h3>
+            <ul>
+              <li><a href="#" class="zh">本處介紹</a><a href="#" class="en">About OIA</a></li>
+              <li><a href="#" class="zh">人員編組</a><a href="#" class="en">Our Team</a></li>
+              <li><a href="#" class="zh">國際處位置圖</a><a href="#" class="en">Office Location</a></li>
+              <li><a href="#" class="zh">精彩花絮</a><a href="#" class="en">Photo Gallery</a></li>
+              <li><a href="#" class="zh">年度報告</a><a href="#" class="en">Annual Report</a></li>
+              <li><a href="#" class="zh">無障礙說明</a><a href="#" class="en">Accessibility</a></li>
+              <li><a href="#" class="zh">網站導覽</a><a href="#" class="en">Sitemap</a></li>
+              <li><a href="#" class="zh">隱私權政策</a><a href="#" class="en">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p class="office-name zh">○○大學 國際事務處</p>
+      <p class="office-name en">Office of International Affairs</p>
+      <p class="zh">致力推動全校國際化，連結全球學術資源，培育具有國際視野的優秀人才。</p>
+      <p class="en">Advancing global engagement through academic partnerships, student mobility, and cross-cultural programs.</p>
+      <div style="margin-top:0.9rem">
+        <a href="#" class="a11y-badge" aria-label="通過無障礙認證AA等級">♿ AA 無障礙認證</a>
+        <a href="#" class="a11y-badge" aria-label="政府資訊公開">📋 政府資訊公開</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 class="zh">學生服務</h4>
+      <h4 class="en">Student Services</h4>
+      <ul>
+        <li><a href="#" class="zh">出國交換申請</a><a href="#" class="en">Study Abroad</a></li>
+        <li><a href="#" class="zh">外籍生入學指引</a><a href="#" class="en">Incoming Students</a></li>
+        <li><a href="#" class="zh">簽證與居留</a><a href="#" class="en">Visa & ARC</a></li>
+        <li><a href="#" class="zh">語言學習資源</a><a href="#" class="en">Language Resources</a></li>
+        <li><a href="#" class="zh">緊急聯絡</a><a href="#" class="en">Emergency Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="zh">國際合作</h4>
+      <h4 class="en">Partnerships</h4>
+      <ul>
+        <li><a href="#" class="zh">姊妹校名單</a><a href="#" class="en">Partner List</a></li>
+        <li><a href="#" class="zh">MOU簽署申請</a><a href="#" class="en">New MOU</a></li>
+        <li><a href="#" class="zh">來訪外賓接待</a><a href="#" class="en">Host Delegates</a></li>
+        <li><a href="#" class="zh">雙聯學位</a><a href="#" class="en">Dual Degree</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="zh">關於 / 其他</h4>
+      <h4 class="en">About & More</h4>
+      <ul>
+        <li><a href="#" class="zh">認識本處</a><a href="#" class="en">About OIA</a></li>
+        <li><a href="#" class="zh">最新消息</a><a href="#" class="en">News</a></li>
+        <li><a href="#" class="zh">無障礙說明</a><a href="#" class="en">Accessibility</a></li>
+        <li><a href="#" class="zh">網站導覽</a><a href="#" class="en">Sitemap</a></li>
+        <li><a href="#" class="zh">隱私權政策</a><a href="#" class="en">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="zh">© 2025 ○○大學國際事務處 版權所有　本網站符合 WCAG 2.1 AA 無障礙標準</span>
+    <span class="en">© 2025 Office of International Affairs　WCAG 2.1 AA Compliant</span>
+    <div style="display:flex;gap:1rem">
+      <a href="#" class="zh">無障礙聲明</a><a href="#" class="en">Accessibility</a>
+      <a href="#" class="zh">隱私權</a><a href="#" class="en">Privacy</a>
+      <a href="#" class="zh">聯絡我們</a><a href="#" class="en">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.body.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'en';
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-zh').setAttribute('aria-pressed', lang === 'zh');
+  document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+}
+
+let fontSize = 16;
+function adjustFont(dir) {
+  if (dir === 0) { fontSize = 16; }
+  else { fontSize = Math.min(22, Math.max(12, fontSize + dir * 2)); }
+  document.body.style.fontSize = fontSize + 'px';
+}
+
+function switchTab(el) {
+  el.closest('.news-tabs').querySelectorAll('.news-tab').forEach(t => {
+    t.classList.remove('active'); t.setAttribute('aria-selected', 'false');
+  });
+  el.classList.add('active'); el.setAttribute('aria-selected', 'true');
+}
+
+function toggleSitemap(btn) {
+  const body = document.getElementById('sitemap-body');
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  body.style.display = expanded ? 'none' : 'block';
+  btn.setAttribute('aria-expanded', !expanded);
+  const lang = document.body.getAttribute('data-lang');
+  btn.innerHTML = expanded
+    ? (lang === 'zh' ? '<span class="zh">展開 ▼</span><span class="en">Expand ▼</span>' : '<span class="zh">展開 ▼</span><span class="en">Expand ▼</span>')
+    : '<span class="zh">收合 ▲</span><span class="en">Collapse ▲</span>';
+}
+
+// init
+document.getElementById('btn-zh').classList.add('active');
+</script>
+</body>
+</html>
